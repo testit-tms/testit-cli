@@ -17,16 +17,16 @@ class FilterFactory:
             'gradle-junit5': cls.__initialize_gradle_testng_junit4_junit5_junit6_filter,
             'gradle-junit6': cls.__initialize_gradle_testng_junit4_junit5_junit6_filter,
             # 'gradle-jbehave': cls.__initialize_jbehave_filter,
-            'gradle-cucumber': cls.__initialize_cucumber_cucumberjs_jest_golang_filter,
+            'gradle-cucumber': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
             'maven-testng': cls.__initialize_maven_testng_junit4_junit5_junit6_filter,
             'maven-junit4': cls.__initialize_maven_testng_junit4_junit5_junit6_filter,
             'maven-junit5': cls.__initialize_maven_testng_junit4_junit5_junit6_filter,
             'maven-junit6': cls.__initialize_maven_testng_junit4_junit5_junit6_filter,
             # 'maven-jbehave': cls.__initialize_jbehave_filter,
-            'maven-cucumber': cls.__initialize_cucumber_cucumberjs_jest_golang_filter,
-            'cucumberjs': cls.__initialize_cucumber_cucumberjs_jest_golang_filter,
+            'maven-cucumber': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
+            'cucumberjs': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
             'codeceptjs': cls.__initialize_codeceptjs_mocha_playwright_filter,
-            'jest': cls.__initialize_cucumber_cucumberjs_jest_golang_filter,
+            'jest': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
             'mocha': cls.__initialize_codeceptjs_mocha_playwright_filter,
             'playwright': cls.__initialize_codeceptjs_mocha_playwright_filter,
             'cypress': cls.__initialize_cypress_filter,
@@ -34,7 +34,8 @@ class FilterFactory:
             'nunit': cls.__initialize_mstest_nunit_xunit_filter,
             'xunit': cls.__initialize_mstest_nunit_xunit_filter,
             'specflow': cls.__initialize_specflow_filter,
-            'golang': cls.__initialize_cucumber_cucumberjs_jest_golang_filter,
+            'golang': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
+            'flutter': cls.__initialize_cucumber_cucumberjs_jest_golang_flutter_filter,
             'xctest': cls.__initialize_xctest_filter,
             'kotest': cls.__initialize_kotest_filter,
         }
@@ -122,8 +123,8 @@ class FilterFactory:
         return ';'.join(autotest_keys)
 
     @classmethod
-    def __initialize_cucumber_cucumberjs_jest_golang_filter(cls, external_keys: typing.List[str]) -> str:
-        """Initialize filter for Cucumber or CucumberJS or Jest or Golang run"""
+    def __initialize_cucumber_cucumberjs_jest_golang_flutter_filter(cls, external_keys: typing.List[str]) -> str:
+        """Initialize filter for Cucumber or CucumberJS or Jest or Golang or Flutter run"""
         autotest_keys = []
 
         for external_key in external_keys:
