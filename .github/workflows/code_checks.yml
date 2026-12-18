@@ -9,7 +9,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest] # disable tests on other os
+        os: [ubuntu-24.04] # was ubuntu-latest; 3.9 unavailable on 26.04
         python-version: ['3.9']
     steps:
       - uses: actions/checkout@v3
