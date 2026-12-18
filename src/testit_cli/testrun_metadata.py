@@ -3,9 +3,9 @@ import json
 import logging
 from typing import List, Optional
 
-from adapters_api.model.create_link_api_model import CreateLinkApiModel
-from adapters_api.model.link_type import LinkType
-from adapters_api.model.update_link_api_model import UpdateLinkApiModel
+from testit_cli.adapters_api.model.create_link_api_model import CreateLinkApiModel
+from testit_cli.adapters_api.model.link_type import LinkType
+from testit_cli.adapters_api.model.update_link_api_model import UpdateLinkApiModel
 from .models.testrun_link import TestRunLink
 
 LINK_TYPES = ("Related", "BlockedBy", "Defect", "Issue", "Requirement", "Repository")

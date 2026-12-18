@@ -15,7 +15,7 @@ import sys
 import urllib3
 
 from http import client as http_client
-from adapters_api.exceptions import ApiValueError
+from testit_cli.adapters_api.exceptions import ApiValueError
 
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
@@ -402,13 +402,13 @@ conf = adapters_api.Configuration(
                     'PrivateToken',
                 ),
             }
-        if 'Identity.Application' in self.api_key:
-            auth['Identity.Application'] = {
+        if 'Cookies' in self.api_key:
+            auth['Cookies'] = {
                 'type': 'api_key',
                 'in': 'cookie',
-                'key': 'backoffice',
+                'key': 'session',
                 'value': self.get_api_key_with_prefix(
-                    'Identity.Application',
+                    'Cookies',
                 ),
             }
         return auth

@@ -20,7 +20,7 @@ import uuid
 
 from dateutil.parser import parse
 
-from adapters_api.exceptions import (
+from testit_cli.adapters_api.exceptions import (
     ApiKeyError,
     ApiAttributeError,
     ApiTypeError,

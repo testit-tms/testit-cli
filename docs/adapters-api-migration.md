@@ -1,6 +1,8 @@
-# Adapters API migration (complete)
+# Adapters API (CLI)
 
-CLI uses vendored `adapters_api` (`/adapters/...`) for almost all commands. Dependency `testit-api-client` was removed.
+CLI vendors the OpenAPI client as **`testit_cli.adapters_api`** (under `src/testit_cli/adapters_api`).
+
+It is **not** installed as top-level `adapters_api`, so it does not collide with `testit-python-commons` / adapters packages.
 
 | Area | Endpoint |
 |------|----------|
@@ -9,6 +11,15 @@ CLI uses vendored `adapters_api` (`/adapters/...`) for almost all commands. Depe
 | Update test run | `PUT /adapters/testRuns` |
 | Complete / rerun / send results | `/adapters/testRuns/...` |
 | Autotests, attachments, results search, projects, workflows | `/adapters/...` |
+
+Import style:
+
+```python
+from testit_cli.adapters_api.apis import TestRunsApi
+from testit_cli.adapters_api.models import TestRunApiResult
+```
+
+Sync client code from the same cloud swagger / `gen-adapters-api-python` used by adapters-python, then rewrite imports to `testit_cli.adapters_api`.
 
 `TestRunApiResult` must include `projectId`, `description`, `launchSource` (required by CLI for reuse-run flows and update round-trip).
 

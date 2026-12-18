@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,10 +21,10 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_projects_project_id_work_items_search_post_request import AdaptersProjectsProjectIdWorkItemsSearchPostRequest
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
-from adapters_api.model.work_item_short_api_result import WorkItemShortApiResult
+from testit_cli.adapters_api.model.adapters_projects_project_id_work_items_search_post_request import AdaptersProjectsProjectIdWorkItemsSearchPostRequest
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.work_item_short_api_result import WorkItemShortApiResult
 
 
 class ProjectWorkItemsApi(object):
@@ -43,7 +43,7 @@ class ProjectWorkItemsApi(object):
                 'response_type': ([WorkItemShortApiResult],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/{projectId}/work-items/search',
                 'operation_id': 'adapters_projects_project_id_work_items_search_post',

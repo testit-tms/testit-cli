@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,21 +26,23 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
-    from adapters_api.model.assign_iteration_api_model import AssignIterationApiModel
-    from adapters_api.model.auto_test_id_model import AutoTestIdModel
-    from adapters_api.model.create_link_api_model import CreateLinkApiModel
-    from adapters_api.model.create_step_api_model import CreateStepApiModel
-    from adapters_api.model.tag_model import TagModel
-    from adapters_api.model.work_item_entity_type_api_model import WorkItemEntityTypeApiModel
-    from adapters_api.model.work_item_parameter_key_api_model import WorkItemParameterKeyApiModel
-    from adapters_api.model.work_item_priority_api_model import WorkItemPriorityApiModel
-    from adapters_api.model.work_item_state_api_model import WorkItemStateApiModel
+    from testit_cli.adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
+    from testit_cli.adapters_api.model.assign_auto_test_case_id_api_model import AssignAutoTestCaseIdApiModel
+    from testit_cli.adapters_api.model.assign_iteration_api_model import AssignIterationApiModel
+    from testit_cli.adapters_api.model.auto_test_id_model import AutoTestIdModel
+    from testit_cli.adapters_api.model.create_link_api_model import CreateLinkApiModel
+    from testit_cli.adapters_api.model.create_step_api_model import CreateStepApiModel
+    from testit_cli.adapters_api.model.tag_model import TagModel
+    from testit_cli.adapters_api.model.work_item_entity_type_api_model import WorkItemEntityTypeApiModel
+    from testit_cli.adapters_api.model.work_item_parameter_key_api_model import WorkItemParameterKeyApiModel
+    from testit_cli.adapters_api.model.work_item_priority_api_model import WorkItemPriorityApiModel
+    from testit_cli.adapters_api.model.work_item_state_api_model import WorkItemStateApiModel
     globals()['AssignAttachmentApiModel'] = AssignAttachmentApiModel
+    globals()['AssignAutoTestCaseIdApiModel'] = AssignAutoTestCaseIdApiModel
     globals()['AssignIterationApiModel'] = AssignIterationApiModel
     globals()['AutoTestIdModel'] = AutoTestIdModel
     globals()['CreateLinkApiModel'] = CreateLinkApiModel
@@ -121,6 +123,7 @@ class CreateWorkItemApiModel(ModelNormal):
             'postcondition_steps': ([CreateStepApiModel], none_type,),  # noqa: E501
             'iterations': ([AssignIterationApiModel], none_type,),  # noqa: E501
             'auto_tests': ([AutoTestIdModel], none_type,),  # noqa: E501
+            'related_work_items': ([AssignAutoTestCaseIdApiModel], none_type,),  # noqa: E501
             'attachments': ([AssignAttachmentApiModel], none_type,),  # noqa: E501
             'links': ([CreateLinkApiModel], none_type,),  # noqa: E501
             'parameters': ([WorkItemParameterKeyApiModel], none_type,),  # noqa: E501
@@ -147,6 +150,7 @@ class CreateWorkItemApiModel(ModelNormal):
         'postcondition_steps': 'postconditionSteps',  # noqa: E501
         'iterations': 'iterations',  # noqa: E501
         'auto_tests': 'autoTests',  # noqa: E501
+        'related_work_items': 'relatedWorkItems',  # noqa: E501
         'attachments': 'attachments',  # noqa: E501
         'links': 'links',  # noqa: E501
         'parameters': 'parameters',  # noqa: E501
@@ -210,6 +214,7 @@ class CreateWorkItemApiModel(ModelNormal):
             postcondition_steps ([CreateStepApiModel], none_type): Set of postcondition steps that are executed after completing the main steps. [optional]  # noqa: E501
             iterations ([AssignIterationApiModel], none_type): Set of iterations associated with the work item. [optional]  # noqa: E501
             auto_tests ([AutoTestIdModel], none_type): Set of automated tests linked to the work item. [optional]  # noqa: E501
+            related_work_items ([AssignAutoTestCaseIdApiModel], none_type): Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field is ignored.. [optional]  # noqa: E501
             attachments ([AssignAttachmentApiModel], none_type): Set of files attached to the work item. [optional]  # noqa: E501
             links ([CreateLinkApiModel], none_type): Set of links related to the work item. [optional]  # noqa: E501
             parameters ([WorkItemParameterKeyApiModel], none_type): Set of parameter keys associated with the work item. [optional]  # noqa: E501
@@ -321,6 +326,7 @@ class CreateWorkItemApiModel(ModelNormal):
             postcondition_steps ([CreateStepApiModel], none_type): Set of postcondition steps that are executed after completing the main steps. [optional]  # noqa: E501
             iterations ([AssignIterationApiModel], none_type): Set of iterations associated with the work item. [optional]  # noqa: E501
             auto_tests ([AutoTestIdModel], none_type): Set of automated tests linked to the work item. [optional]  # noqa: E501
+            related_work_items ([AssignAutoTestCaseIdApiModel], none_type): Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field is ignored.. [optional]  # noqa: E501
             attachments ([AssignAttachmentApiModel], none_type): Set of files attached to the work item. [optional]  # noqa: E501
             links ([CreateLinkApiModel], none_type): Set of links related to the work item. [optional]  # noqa: E501
             parameters ([WorkItemParameterKeyApiModel], none_type): Set of parameter keys associated with the work item. [optional]  # noqa: E501

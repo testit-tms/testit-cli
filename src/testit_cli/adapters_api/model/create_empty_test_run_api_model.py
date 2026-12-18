@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
-    from adapters_api.model.create_link_api_model import CreateLinkApiModel
+    from testit_cli.adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
+    from testit_cli.adapters_api.model.create_link_api_model import CreateLinkApiModel
     globals()['AssignAttachmentApiModel'] = AssignAttachmentApiModel
     globals()['CreateLinkApiModel'] = CreateLinkApiModel
 
@@ -117,7 +117,7 @@ class CreateEmptyTestRunApiModel(ModelNormal):
         """CreateEmptyTestRunApiModel - a model defined in OpenAPI
 
         Args:
-            project_id (str): Project unique identifier              This property is to link test run with a project
+            project_id (str): Project unique identifier                This property is to link test run with a project
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -212,7 +212,7 @@ class CreateEmptyTestRunApiModel(ModelNormal):
         """CreateEmptyTestRunApiModel - a model defined in OpenAPI
 
         Args:
-            project_id (str): Project unique identifier              This property is to link test run with a project
+            project_id (str): Project unique identifier                This property is to link test run with a project
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

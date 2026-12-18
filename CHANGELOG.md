@@ -1,3 +1,8 @@
+[2.13.0]
+
+* cloud adapters API client bump
+* vendor client as `testit_cli.adapters_api` (no top-level `adapters_api`) to avoid clash with adapters/commons
+
 [2.12.0] 27.10.2026
 
 * add `testrun create launch` — create and fill a test run via public v2 API

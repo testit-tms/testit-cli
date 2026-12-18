@@ -1,15 +1,6 @@
 from setuptools import find_packages, setup
 
-VERSION = "2.12.1"
-
-ADAPTERS_ROOT = "src/testit_cli/adapters_api"
-ADAPTERS_PACKAGES = ["adapters_api"] + [
-    f"adapters_api.{pkg}" for pkg in find_packages(where=ADAPTERS_ROOT)
-]
-CLI_PACKAGES = [
-    pkg for pkg in find_packages(where="src")
-    if not pkg.startswith("testit_cli.adapters_api")
-]
+VERSION = "2.13.0"
 
 setup(
     name='testit-cli',
@@ -32,12 +23,9 @@ setup(
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
     ],
-    py_modules=['testit_cli'],
-    packages=CLI_PACKAGES + ADAPTERS_PACKAGES,
-    package_dir={
-        '': 'src',
-        'adapters_api': ADAPTERS_ROOT,
-    },
+    packages=find_packages(where='src'),
+    package_dir={'': 'src'},
+    # Vendored OpenAPI client: testit_cli.adapters_api (not top-level adapters_api).
     install_requires=['validators', 'tqdm', 'click~=8.0.4', 'urllib3>=2.6.0', 'python-dateutil'],
     entry_points={
         'console_scripts': [

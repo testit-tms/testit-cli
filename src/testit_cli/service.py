@@ -2,8 +2,8 @@ import logging
 import typing
 
 import click
-from adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
-from adapters_api.model.attachment_put_model import AttachmentPutModel
+from testit_cli.adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
+from testit_cli.adapters_api.model.attachment_put_model import AttachmentPutModel
 from .apiclient import ApiClient
 from .autotests_filter import AutotestsFilter
 from .converter import Converter

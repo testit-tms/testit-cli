@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_option_api_result import CustomAttributeOptionApiResult
-    from adapters_api.model.custom_attribute_type import CustomAttributeType
+    from testit_cli.adapters_api.model.custom_attribute_option_api_result import CustomAttributeOptionApiResult
+    from testit_cli.adapters_api.model.custom_attribute_type import CustomAttributeType
     globals()['CustomAttributeOptionApiResult'] = CustomAttributeOptionApiResult
     globals()['CustomAttributeType'] = CustomAttributeType
 
@@ -128,7 +128,7 @@ class CustomAttributeApiResult(ModelNormal):
 
         Args:
             id (str): Unique ID of the attribute
-            options ([CustomAttributeOptionApiResult]): Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+            options ([CustomAttributeOptionApiResult]): Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
             type (CustomAttributeType):
             is_deleted (bool): Indicates if the attribute is deleted
             name (str): Name of the attribute
@@ -137,7 +137,7 @@ class CustomAttributeApiResult(ModelNormal):
             is_global (bool): Indicates if the attribute is available across all projects
             is_read_only (bool): Indicates if the attribute is read-only
             is_system (bool): Indicates if the attribute is system
-            targets ([str]): Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+            targets ([str]): Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -238,7 +238,7 @@ class CustomAttributeApiResult(ModelNormal):
 
         Args:
             id (str): Unique ID of the attribute
-            options ([CustomAttributeOptionApiResult]): Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+            options ([CustomAttributeOptionApiResult]): Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
             type (CustomAttributeType):
             is_deleted (bool): Indicates if the attribute is deleted
             name (str): Name of the attribute
@@ -247,7 +247,7 @@ class CustomAttributeApiResult(ModelNormal):
             is_global (bool): Indicates if the attribute is available across all projects
             is_read_only (bool): Indicates if the attribute is read-only
             is_system (bool): Indicates if the attribute is system
-            targets ([str]): Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+            targets ([str]): Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

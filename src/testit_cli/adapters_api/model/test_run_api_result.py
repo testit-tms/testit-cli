@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,14 +26,14 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.attachment_api_result import AttachmentApiResult
-    from adapters_api.model.link_api_result import LinkApiResult
-    from adapters_api.model.test_run_api_result_status import TestRunApiResultStatus
-    from adapters_api.model.test_run_state import TestRunState
+    from testit_cli.adapters_api.model.attachment_api_result import AttachmentApiResult
+    from testit_cli.adapters_api.model.link_api_result import LinkApiResult
+    from testit_cli.adapters_api.model.test_run_api_result_status import TestRunApiResultStatus
+    from testit_cli.adapters_api.model.test_run_state import TestRunState
     globals()['AttachmentApiResult'] = AttachmentApiResult
     globals()['LinkApiResult'] = LinkApiResult
     globals()['TestRunApiResultStatus'] = TestRunApiResultStatus
@@ -129,7 +129,7 @@ class TestRunApiResult(ModelNormal):
         Args:
             id (str): Test run unique identifier
             name (str): Test run name
-            project_id (str): Project unique identifier              This property is used to link test run with project.
+            project_id (str): Project unique identifier                This property is used to link test run with project.
             state_name (TestRunState):
             status (TestRunApiResultStatus):
             attachments ([AttachmentApiResult]): Collection of attachments related to the test run
@@ -168,7 +168,7 @@ class TestRunApiResult(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Test run description. [optional]  # noqa: E501
-            launch_source (str, none_type): Test run launch source              Once launch source is specified it cannot be updated.. [optional]  # noqa: E501
+            launch_source (str, none_type): Test run launch source                Once launch source is specified it cannot be updated.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -234,7 +234,7 @@ class TestRunApiResult(ModelNormal):
         Args:
             id (str): Test run unique identifier
             name (str): Test run name
-            project_id (str): Project unique identifier              This property is used to link test run with project.
+            project_id (str): Project unique identifier                This property is used to link test run with project.
             state_name (TestRunState):
             status (TestRunApiResultStatus):
             attachments ([AttachmentApiResult]): Collection of attachments related to the test run
@@ -273,7 +273,7 @@ class TestRunApiResult(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Test run description. [optional]  # noqa: E501
-            launch_source (str, none_type): Test run launch source              Once launch source is specified it cannot be updated.. [optional]  # noqa: E501
+            launch_source (str, none_type): Test run launch source                Once launch source is specified it cannot be updated.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

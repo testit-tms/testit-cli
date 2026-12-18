@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,9 +21,9 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
-from adapters_api.model.workflow_api_result import WorkflowApiResult
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.workflow_api_result import WorkflowApiResult
 
 
 class WorkflowsApi(object):
@@ -42,7 +42,7 @@ class WorkflowsApi(object):
                 'response_type': (WorkflowApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/workflows/{id}',
                 'operation_id': 'adapters_workflows_id_get',

@@ -3,19 +3,19 @@ import logging
 import os
 import typing
 
-from adapters_api import ApiClient as AdaptersHttpClient
-from adapters_api import Configuration as AdaptersConfiguration
-from adapters_api.apis import (
+from testit_cli.adapters_api import ApiClient as AdaptersHttpClient
+from testit_cli.adapters_api import Configuration as AdaptersConfiguration
+from testit_cli.adapters_api.apis import (
     AttachmentsApi,
     AutoTestsApi,
     ProjectsApi,
     TestResultsApi,
 )
-from adapters_api.apis import TestRunsApi as AdaptersTestRunsApi
-from adapters_api.apis import (
+from testit_cli.adapters_api.apis import TestRunsApi as AdaptersTestRunsApi
+from testit_cli.adapters_api.apis import (
     WorkflowsApi,
 )
-from adapters_api.models import (
+from testit_cli.adapters_api.models import (
     AdaptersAutoTestsPostRequest,
     AdaptersAutoTestsPutRequest,
     AdaptersAutoTestsSearchPostRequest,

@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,14 +26,14 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.auto_test_create_api_model_layer import AutoTestCreateApiModelLayer
-    from adapters_api.model.auto_test_step_api_model import AutoTestStepApiModel
-    from adapters_api.model.label_api_model import LabelApiModel
-    from adapters_api.model.link_create_api_model import LinkCreateApiModel
+    from testit_cli.adapters_api.model.auto_test_create_api_model_layer import AutoTestCreateApiModelLayer
+    from testit_cli.adapters_api.model.auto_test_step_api_model import AutoTestStepApiModel
+    from testit_cli.adapters_api.model.label_api_model import LabelApiModel
+    from testit_cli.adapters_api.model.link_create_api_model import LinkCreateApiModel
     globals()['AutoTestCreateApiModelLayer'] = AutoTestCreateApiModelLayer
     globals()['AutoTestStepApiModel'] = AutoTestStepApiModel
     globals()['LabelApiModel'] = LabelApiModel

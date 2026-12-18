@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,13 +26,13 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
-    from adapters_api.model.update_empty_test_run_api_model import UpdateEmptyTestRunApiModel
-    from adapters_api.model.update_link_api_model import UpdateLinkApiModel
+    from testit_cli.adapters_api.model.assign_attachment_api_model import AssignAttachmentApiModel
+    from testit_cli.adapters_api.model.update_empty_test_run_api_model import UpdateEmptyTestRunApiModel
+    from testit_cli.adapters_api.model.update_link_api_model import UpdateLinkApiModel
     globals()['AssignAttachmentApiModel'] = AssignAttachmentApiModel
     globals()['UpdateEmptyTestRunApiModel'] = UpdateEmptyTestRunApiModel
     globals()['UpdateLinkApiModel'] = UpdateLinkApiModel
@@ -160,7 +160,7 @@ class AdaptersTestRunsPutRequest(ModelComposed):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Test run description. [optional]  # noqa: E501
-            launch_source (str, none_type): Test run launch source              Once launch source is specified it cannot be updated. [optional]  # noqa: E501
+            launch_source (str, none_type): Test run launch source                Once launch source is specified it cannot be updated. [optional]  # noqa: E501
             attachments ([AssignAttachmentApiModel], none_type): Collection of attachments related to the test run. [optional]  # noqa: E501
             links ([UpdateLinkApiModel], none_type): Collection of links related to the test run. [optional]  # noqa: E501
             tags ([str], none_type): Collection of tags to assign to the test run. [optional]  # noqa: E501
@@ -270,7 +270,7 @@ class AdaptersTestRunsPutRequest(ModelComposed):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Test run description. [optional]  # noqa: E501
-            launch_source (str, none_type): Test run launch source              Once launch source is specified it cannot be updated. [optional]  # noqa: E501
+            launch_source (str, none_type): Test run launch source                Once launch source is specified it cannot be updated. [optional]  # noqa: E501
             attachments ([AssignAttachmentApiModel], none_type): Collection of attachments related to the test run. [optional]  # noqa: E501
             links ([UpdateLinkApiModel], none_type): Collection of links related to the test run. [optional]  # noqa: E501
             tags ([str], none_type): Collection of tags to assign to the test run. [optional]  # noqa: E501

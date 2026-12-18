@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_option_model import CustomAttributeOptionModel
-    from adapters_api.model.custom_attribute_types_enum import CustomAttributeTypesEnum
+    from testit_cli.adapters_api.model.custom_attribute_option_model import CustomAttributeOptionModel
+    from testit_cli.adapters_api.model.custom_attribute_types_enum import CustomAttributeTypesEnum
     globals()['CustomAttributeOptionModel'] = CustomAttributeOptionModel
     globals()['CustomAttributeTypesEnum'] = CustomAttributeTypesEnum
 
@@ -134,7 +134,7 @@ class CustomAttributeModel(ModelNormal):
             id (str): Unique ID of the attribute.
             type (CustomAttributeTypesEnum):
             options ([CustomAttributeOptionModel]): Collection of the attribute options.
-            targets ([str]): Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+            targets ([str]): Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
             is_read_only (bool): Indicates if the attribute is read-only.
             is_deleted (bool): Indicates if the attribute is deleted.
             is_system (bool): Indicates if the attribute is system.
@@ -244,7 +244,7 @@ class CustomAttributeModel(ModelNormal):
             id (str): Unique ID of the attribute.
             type (CustomAttributeTypesEnum):
             options ([CustomAttributeOptionModel]): Collection of the attribute options.
-            targets ([str]): Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+            targets ([str]): Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
             is_read_only (bool): Indicates if the attribute is read-only.
             is_deleted (bool): Indicates if the attribute is deleted.
             is_system (bool): Indicates if the attribute is system.

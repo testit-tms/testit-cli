@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,18 +26,18 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.attachment_api_result import AttachmentApiResult
-    from adapters_api.model.auto_test import AutoTest
-    from adapters_api.model.auto_test_step_result import AutoTestStepResult
-    from adapters_api.model.link_api_result import LinkApiResult
-    from adapters_api.model.step_comment_api_model import StepCommentApiModel
-    from adapters_api.model.step_result_api_model import StepResultApiModel
-    from adapters_api.model.test_result_outcome import TestResultOutcome
-    from adapters_api.model.test_status_api_result import TestStatusApiResult
+    from testit_cli.adapters_api.model.attachment_api_result import AttachmentApiResult
+    from testit_cli.adapters_api.model.auto_test import AutoTest
+    from testit_cli.adapters_api.model.auto_test_step_result import AutoTestStepResult
+    from testit_cli.adapters_api.model.link_api_result import LinkApiResult
+    from testit_cli.adapters_api.model.step_comment_api_model import StepCommentApiModel
+    from testit_cli.adapters_api.model.step_result_api_model import StepResultApiModel
+    from testit_cli.adapters_api.model.test_result_outcome import TestResultOutcome
+    from testit_cli.adapters_api.model.test_status_api_result import TestStatusApiResult
     globals()['AttachmentApiResult'] = AttachmentApiResult
     globals()['AutoTest'] = AutoTest
     globals()['AutoTestStepResult'] = AutoTestStepResult

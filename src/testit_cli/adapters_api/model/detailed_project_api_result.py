@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_api_result import CustomAttributeApiResult
-    from adapters_api.model.detailed_project_api_result_workflow import DetailedProjectApiResultWorkflow
+    from testit_cli.adapters_api.model.custom_attribute_api_result import CustomAttributeApiResult
+    from testit_cli.adapters_api.model.detailed_project_api_result_workflow import DetailedProjectApiResultWorkflow
     globals()['CustomAttributeApiResult'] = CustomAttributeApiResult
     globals()['DetailedProjectApiResultWorkflow'] = DetailedProjectApiResultWorkflow
 

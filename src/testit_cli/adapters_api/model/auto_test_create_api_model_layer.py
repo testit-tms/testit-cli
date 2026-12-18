@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.layer_api_model import LayerApiModel
-    from adapters_api.model.layer_source import LayerSource
+    from testit_cli.adapters_api.model.layer_api_model import LayerApiModel
+    from testit_cli.adapters_api.model.layer_source import LayerSource
     globals()['LayerApiModel'] = LayerApiModel
     globals()['LayerSource'] = LayerSource
 
@@ -115,7 +115,7 @@ class AutoTestCreateApiModelLayer(ModelComposed):
         """AutoTestCreateApiModelLayer - a model defined in OpenAPI
 
         Keyword Args:
-            name (str): Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+            name (str): Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
             source (LayerSource):
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
@@ -220,7 +220,7 @@ class AutoTestCreateApiModelLayer(ModelComposed):
         """AutoTestCreateApiModelLayer - a model defined in OpenAPI
 
         Keyword Args:
-            name (str): Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+            name (str): Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
             source (LayerSource):
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be

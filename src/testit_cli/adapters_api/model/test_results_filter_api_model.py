@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,14 +26,14 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.failure_category_model import FailureCategoryModel
-    from adapters_api.model.test_result_outcome import TestResultOutcome
-    from adapters_api.model.test_results_filter_api_model_duration import TestResultsFilterApiModelDuration
-    from adapters_api.model.test_status_api_type import TestStatusApiType
+    from testit_cli.adapters_api.model.failure_category_model import FailureCategoryModel
+    from testit_cli.adapters_api.model.test_result_outcome import TestResultOutcome
+    from testit_cli.adapters_api.model.test_results_filter_api_model_duration import TestResultsFilterApiModelDuration
+    from testit_cli.adapters_api.model.test_status_api_type import TestStatusApiType
     globals()['FailureCategoryModel'] = FailureCategoryModel
     globals()['TestResultOutcome'] = TestResultOutcome
     globals()['TestResultsFilterApiModelDuration'] = TestResultsFilterApiModelDuration

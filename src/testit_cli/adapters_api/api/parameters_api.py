@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,11 +21,11 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_parameters_post_request import AdaptersParametersPostRequest
-from adapters_api.model.adapters_parameters_search_post_request import AdaptersParametersSearchPostRequest
-from adapters_api.model.parameter_api_result import ParameterApiResult
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_parameters_post_request import AdaptersParametersPostRequest
+from testit_cli.adapters_api.model.adapters_parameters_search_post_request import AdaptersParametersSearchPostRequest
+from testit_cli.adapters_api.model.parameter_api_result import ParameterApiResult
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class ParametersApi(object):
@@ -44,7 +44,7 @@ class ParametersApi(object):
                 'response_type': (ParameterApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/parameters/{id}',
                 'operation_id': 'adapters_parameters_id_get',
@@ -96,7 +96,7 @@ class ParametersApi(object):
                 'response_type': (ParameterApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/parameters',
                 'operation_id': 'adapters_parameters_post',
@@ -147,7 +147,7 @@ class ParametersApi(object):
                 'response_type': ([ParameterApiResult],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/parameters/search',
                 'operation_id': 'adapters_parameters_search_post',

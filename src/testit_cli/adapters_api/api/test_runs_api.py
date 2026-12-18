@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,14 +21,14 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_test_runs_id_reruns_post_request import AdaptersTestRunsIdRerunsPostRequest
-from adapters_api.model.adapters_test_runs_post_request import AdaptersTestRunsPostRequest
-from adapters_api.model.adapters_test_runs_put_request import AdaptersTestRunsPutRequest
-from adapters_api.model.auto_test_results_for_test_run_model import AutoTestResultsForTestRunModel
-from adapters_api.model.manual_rerun_api_result import ManualRerunApiResult
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.test_run_api_result import TestRunApiResult
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_test_runs_id_reruns_post_request import AdaptersTestRunsIdRerunsPostRequest
+from testit_cli.adapters_api.model.adapters_test_runs_post_request import AdaptersTestRunsPostRequest
+from testit_cli.adapters_api.model.adapters_test_runs_put_request import AdaptersTestRunsPutRequest
+from testit_cli.adapters_api.model.auto_test_results_for_test_run_model import AutoTestResultsForTestRunModel
+from testit_cli.adapters_api.model.manual_rerun_api_result import ManualRerunApiResult
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.test_run_api_result import TestRunApiResult
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class TestRunsApi(object):
@@ -47,7 +47,7 @@ class TestRunsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}/complete',
                 'operation_id': 'adapters_test_runs_id_complete_post',
@@ -99,7 +99,7 @@ class TestRunsApi(object):
                 'response_type': (TestRunApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}',
                 'operation_id': 'adapters_test_runs_id_get',
@@ -151,7 +151,7 @@ class TestRunsApi(object):
                 'response_type': (ManualRerunApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}/reruns',
                 'operation_id': 'adapters_test_runs_id_reruns_post',
@@ -209,7 +209,7 @@ class TestRunsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}/start',
                 'operation_id': 'adapters_test_runs_id_start_post',
@@ -261,7 +261,7 @@ class TestRunsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}/stop',
                 'operation_id': 'adapters_test_runs_id_stop_post',
@@ -313,7 +313,7 @@ class TestRunsApi(object):
                 'response_type': ([str],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns/{id}/test-results',
                 'operation_id': 'adapters_test_runs_id_test_results_post',
@@ -371,7 +371,7 @@ class TestRunsApi(object):
                 'response_type': (TestRunApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns',
                 'operation_id': 'adapters_test_runs_post',
@@ -422,7 +422,7 @@ class TestRunsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testRuns',
                 'operation_id': 'adapters_test_runs_put',

@@ -1,8 +1,8 @@
 from unittest.mock import Mock
 
 import pytest
-from adapters_api.model.link_type import LinkType
-from adapters_api.model.update_link_api_model import UpdateLinkApiModel
+from testit_cli.adapters_api.model.link_type import LinkType
+from testit_cli.adapters_api.model.update_link_api_model import UpdateLinkApiModel
 
 from src.testit_cli.models.testrun import TestRun
 from src.testit_cli.models.testrun_link import TestRunLink

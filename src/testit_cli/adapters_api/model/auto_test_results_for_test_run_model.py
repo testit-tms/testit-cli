@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,16 +26,16 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.attachment_put_model import AttachmentPutModel
-    from adapters_api.model.attachment_put_model_auto_test_step_results_model import AttachmentPutModelAutoTestStepResultsModel
-    from adapters_api.model.available_test_result_outcome import AvailableTestResultOutcome
-    from adapters_api.model.failure_category_model import FailureCategoryModel
-    from adapters_api.model.link_post_model import LinkPostModel
-    from adapters_api.model.test_status_type import TestStatusType
+    from testit_cli.adapters_api.model.attachment_put_model import AttachmentPutModel
+    from testit_cli.adapters_api.model.attachment_put_model_auto_test_step_results_model import AttachmentPutModelAutoTestStepResultsModel
+    from testit_cli.adapters_api.model.available_test_result_outcome import AvailableTestResultOutcome
+    from testit_cli.adapters_api.model.failure_category_model import FailureCategoryModel
+    from testit_cli.adapters_api.model.link_post_model import LinkPostModel
+    from testit_cli.adapters_api.model.test_status_type import TestStatusType
     globals()['AttachmentPutModel'] = AttachmentPutModel
     globals()['AttachmentPutModelAutoTestStepResultsModel'] = AttachmentPutModelAutoTestStepResultsModel
     globals()['AvailableTestResultOutcome'] = AvailableTestResultOutcome

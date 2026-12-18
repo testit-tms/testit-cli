@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,12 +21,12 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_test_results_id_put_request import AdaptersTestResultsIdPutRequest
-from adapters_api.model.adapters_test_results_search_post_request import AdaptersTestResultsSearchPostRequest
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.test_result_response import TestResultResponse
-from adapters_api.model.test_result_short_response import TestResultShortResponse
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_test_results_id_put_request import AdaptersTestResultsIdPutRequest
+from testit_cli.adapters_api.model.adapters_test_results_search_post_request import AdaptersTestResultsSearchPostRequest
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.test_result_response import TestResultResponse
+from testit_cli.adapters_api.model.test_result_short_response import TestResultShortResponse
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class TestResultsApi(object):
@@ -45,7 +45,7 @@ class TestResultsApi(object):
                 'response_type': (TestResultResponse,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testResults/{id}',
                 'operation_id': 'adapters_test_results_id_get',
@@ -97,7 +97,7 @@ class TestResultsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testResults/{id}',
                 'operation_id': 'adapters_test_results_id_put',
@@ -155,7 +155,7 @@ class TestResultsApi(object):
                 'response_type': ([TestResultShortResponse],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/testResults/search',
                 'operation_id': 'adapters_test_results_search_post',
