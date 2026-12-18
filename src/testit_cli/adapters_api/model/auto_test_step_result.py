@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.attachment_api_result import AttachmentApiResult
-    from adapters_api.model.available_test_result_outcome import AvailableTestResultOutcome
+    from testit_cli.adapters_api.model.attachment_api_result import AttachmentApiResult
+    from testit_cli.adapters_api.model.available_test_result_outcome import AvailableTestResultOutcome
     globals()['AttachmentApiResult'] = AttachmentApiResult
     globals()['AvailableTestResultOutcome'] = AvailableTestResultOutcome
 
@@ -165,7 +165,7 @@ class AutoTestStepResult(ModelNormal):
             duration (int, none_type): Expected or actual duration of the test run execution in milliseconds.. [optional]  # noqa: E501
             outcome (AvailableTestResultOutcome): [optional]  # noqa: E501
             step_results ([AutoTestStepResult], none_type): Nested step results. The maximum nesting level is 15.. [optional]  # noqa: E501
-            attachments ([AttachmentApiResult], none_type): /// <summary> Specifies an attachment GUID. Multiple values can be sent. </summary>. [optional]  # noqa: E501
+            attachments ([AttachmentApiResult], none_type): /// <summary>  Specifies an attachment GUID. Multiple values can be sent.  </summary>. [optional]  # noqa: E501
             parameters ({str: (str,)}, none_type): \"<b>parameter</b>\": \"<b>value</b>\" pair with arbitrary custom parameters. Multiple parameters can be sent.. [optional]  # noqa: E501
         """
 
@@ -260,7 +260,7 @@ class AutoTestStepResult(ModelNormal):
             duration (int, none_type): Expected or actual duration of the test run execution in milliseconds.. [optional]  # noqa: E501
             outcome (AvailableTestResultOutcome): [optional]  # noqa: E501
             step_results ([AutoTestStepResult], none_type): Nested step results. The maximum nesting level is 15.. [optional]  # noqa: E501
-            attachments ([AttachmentApiResult], none_type): /// <summary> Specifies an attachment GUID. Multiple values can be sent. </summary>. [optional]  # noqa: E501
+            attachments ([AttachmentApiResult], none_type): /// <summary>  Specifies an attachment GUID. Multiple values can be sent.  </summary>. [optional]  # noqa: E501
             parameters ({str: (str,)}, none_type): \"<b>parameter</b>\": \"<b>value</b>\" pair with arbitrary custom parameters. Multiple parameters can be sent.. [optional]  # noqa: E501
         """
 

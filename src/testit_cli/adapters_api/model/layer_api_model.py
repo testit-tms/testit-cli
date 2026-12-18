@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,11 +26,11 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.layer_source import LayerSource
+    from testit_cli.adapters_api.model.layer_source import LayerSource
     globals()['LayerSource'] = LayerSource
 
 
@@ -108,7 +108,7 @@ class LayerApiModel(ModelNormal):
         """LayerApiModel - a model defined in OpenAPI
 
         Args:
-            name (str): Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+            name (str): Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
             source (LayerSource):
 
         Keyword Args:
@@ -199,7 +199,7 @@ class LayerApiModel(ModelNormal):
         """LayerApiModel - a model defined in OpenAPI
 
         Args:
-            name (str): Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+            name (str): Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
             source (LayerSource):
 
         Keyword Args:

@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,10 +21,10 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.attachment_model import AttachmentModel
-from adapters_api.model.image_resize_type import ImageResizeType
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.attachment_model import AttachmentModel
+from testit_cli.adapters_api.model.image_resize_type import ImageResizeType
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class AttachmentsApi(object):
@@ -43,7 +43,7 @@ class AttachmentsApi(object):
                 'response_type': ([AttachmentModel],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/attachments/bulk',
                 'operation_id': 'adapters_attachments_bulk_post',
@@ -96,7 +96,7 @@ class AttachmentsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/attachments/{id}',
                 'operation_id': 'adapters_attachments_id_get',
@@ -193,7 +193,7 @@ class AttachmentsApi(object):
                 'response_type': (AttachmentModel,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/attachments',
                 'operation_id': 'adapters_attachments_post',
@@ -412,7 +412,7 @@ class AttachmentsApi(object):
     ):
         """Upload new attachment file  # noqa: E501
 
-        File size is restricted to 50 MB (52 428 800 bytes)  # noqa: E501
+        File size is restricted to 1 GB (1 073 741 824 bytes)  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

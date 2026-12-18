@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,7 +26,7 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 
@@ -58,6 +58,7 @@ class CustomAttributeTypesEnum(ModelSimple):
             'USER': "user",
             'MULTIPLEOPTIONS': "multipleOptions",
             'CHECKBOX': "checkbox",
+            'NUMERIC': "numeric",
         },
     }
 
@@ -109,10 +110,10 @@ class CustomAttributeTypesEnum(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", ]  # noqa: E501
+            args[0] (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", "numeric", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", ]  # noqa: E501
+            value (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", "numeric", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -203,10 +204,10 @@ class CustomAttributeTypesEnum(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", ]  # noqa: E501
+            args[0] (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", "numeric", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", ]  # noqa: E501
+            value (str):, must be one of ["string", "datetime", "options", "user", "multipleOptions", "checkbox", "numeric", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

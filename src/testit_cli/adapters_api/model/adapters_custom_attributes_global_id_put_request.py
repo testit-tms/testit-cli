@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_option_update_api_model import CustomAttributeOptionUpdateApiModel
-    from adapters_api.model.global_custom_attribute_update_api_model import GlobalCustomAttributeUpdateApiModel
+    from testit_cli.adapters_api.model.custom_attribute_option_update_api_model import CustomAttributeOptionUpdateApiModel
+    from testit_cli.adapters_api.model.global_custom_attribute_update_api_model import GlobalCustomAttributeUpdateApiModel
     globals()['CustomAttributeOptionUpdateApiModel'] = CustomAttributeOptionUpdateApiModel
     globals()['GlobalCustomAttributeUpdateApiModel'] = GlobalCustomAttributeUpdateApiModel
 
@@ -151,7 +151,7 @@ class AdaptersCustomAttributesGlobalIdPutRequest(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            options ([CustomAttributeOptionUpdateApiModel], none_type): Collection of attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionUpdateApiModel], none_type): Collection of attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
             is_enabled (bool, none_type): Indicates whether the attribute is available. [optional]  # noqa: E501
             is_required (bool, none_type): Indicates whether the attribute value is mandatory to specify. [optional]  # noqa: E501
         """
@@ -258,7 +258,7 @@ class AdaptersCustomAttributesGlobalIdPutRequest(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            options ([CustomAttributeOptionUpdateApiModel], none_type): Collection of attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionUpdateApiModel], none_type): Collection of attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
             is_enabled (bool, none_type): Indicates whether the attribute is available. [optional]  # noqa: E501
             is_required (bool, none_type): Indicates whether the attribute value is mandatory to specify. [optional]  # noqa: E501
         """

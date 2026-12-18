@@ -13,15 +13,15 @@
 __version__ = "1.0.0"
 
 # import ApiClient
-from adapters_api.api_client import ApiClient
+from testit_cli.adapters_api.api_client import ApiClient
 
 # import Configuration
-from adapters_api.configuration import Configuration
+from testit_cli.adapters_api.configuration import Configuration
 
 # import exceptions
-from adapters_api.exceptions import OpenApiException
-from adapters_api.exceptions import ApiAttributeError
-from adapters_api.exceptions import ApiTypeError
-from adapters_api.exceptions import ApiValueError
-from adapters_api.exceptions import ApiKeyError
-from adapters_api.exceptions import ApiException
+from testit_cli.adapters_api.exceptions import OpenApiException
+from testit_cli.adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiTypeError
+from testit_cli.adapters_api.exceptions import ApiValueError
+from testit_cli.adapters_api.exceptions import ApiKeyError
+from testit_cli.adapters_api.exceptions import ApiException

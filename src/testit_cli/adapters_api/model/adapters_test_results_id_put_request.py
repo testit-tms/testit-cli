@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,18 +26,18 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.attachment_update_request import AttachmentUpdateRequest
-    from adapters_api.model.auto_test_step_result_update_request import AutoTestStepResultUpdateRequest
-    from adapters_api.model.create_link_api_model import CreateLinkApiModel
-    from adapters_api.model.step_result_api_model import StepResultApiModel
-    from adapters_api.model.test_result_outcome import TestResultOutcome
-    from adapters_api.model.test_result_step_comment_update_request import TestResultStepCommentUpdateRequest
-    from adapters_api.model.test_result_update_request import TestResultUpdateRequest
-    from adapters_api.model.test_status_type import TestStatusType
+    from testit_cli.adapters_api.model.attachment_update_request import AttachmentUpdateRequest
+    from testit_cli.adapters_api.model.auto_test_step_result_update_request import AutoTestStepResultUpdateRequest
+    from testit_cli.adapters_api.model.create_link_api_model import CreateLinkApiModel
+    from testit_cli.adapters_api.model.step_result_api_model import StepResultApiModel
+    from testit_cli.adapters_api.model.test_result_outcome import TestResultOutcome
+    from testit_cli.adapters_api.model.test_result_step_comment_update_request import TestResultStepCommentUpdateRequest
+    from testit_cli.adapters_api.model.test_result_update_request import TestResultUpdateRequest
+    from testit_cli.adapters_api.model.test_status_type import TestStatusType
     globals()['AttachmentUpdateRequest'] = AttachmentUpdateRequest
     globals()['AutoTestStepResultUpdateRequest'] = AutoTestStepResultUpdateRequest
     globals()['CreateLinkApiModel'] = CreateLinkApiModel
@@ -77,11 +77,11 @@ class AdaptersTestResultsIdPutRequest(ModelComposed):
 
     validations = {
         ('duration_in_ms',): {
-            'inclusive_maximum': 86400000,
+            'inclusive_maximum': 43200000000,
             'inclusive_minimum': 0,
         },
         ('duration',): {
-            'inclusive_maximum': 86400000,
+            'inclusive_maximum': 43200000000,
             'inclusive_minimum': 0,
         },
     }

@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,16 +26,16 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.project_type_model import ProjectTypeModel
-    from adapters_api.model.projects_filter_model_autotests_count import ProjectsFilterModelAutotestsCount
-    from adapters_api.model.projects_filter_model_checklists_count import ProjectsFilterModelChecklistsCount
-    from adapters_api.model.projects_filter_model_created_date import ProjectsFilterModelCreatedDate
-    from adapters_api.model.projects_filter_model_shared_steps_count import ProjectsFilterModelSharedStepsCount
-    from adapters_api.model.projects_filter_model_test_cases_count import ProjectsFilterModelTestCasesCount
+    from testit_cli.adapters_api.model.project_type_model import ProjectTypeModel
+    from testit_cli.adapters_api.model.projects_filter_model_autotests_count import ProjectsFilterModelAutotestsCount
+    from testit_cli.adapters_api.model.projects_filter_model_checklists_count import ProjectsFilterModelChecklistsCount
+    from testit_cli.adapters_api.model.projects_filter_model_created_date import ProjectsFilterModelCreatedDate
+    from testit_cli.adapters_api.model.projects_filter_model_shared_steps_count import ProjectsFilterModelSharedStepsCount
+    from testit_cli.adapters_api.model.projects_filter_model_test_cases_count import ProjectsFilterModelTestCasesCount
     globals()['ProjectTypeModel'] = ProjectTypeModel
     globals()['ProjectsFilterModelAutotestsCount'] = ProjectsFilterModelAutotestsCount
     globals()['ProjectsFilterModelChecklistsCount'] = ProjectsFilterModelChecklistsCount

@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,11 +21,11 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_projects_project_id_attributes_put_request import AdaptersProjectsProjectIdAttributesPutRequest
-from adapters_api.model.adapters_projects_project_id_attributes_search_post_request import AdaptersProjectsProjectIdAttributesSearchPostRequest
-from adapters_api.model.custom_attribute_model import CustomAttributeModel
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_projects_project_id_attributes_put_request import AdaptersProjectsProjectIdAttributesPutRequest
+from testit_cli.adapters_api.model.adapters_projects_project_id_attributes_search_post_request import AdaptersProjectsProjectIdAttributesSearchPostRequest
+from testit_cli.adapters_api.model.custom_attribute_model import CustomAttributeModel
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class ProjectAttributesApi(object):
@@ -44,7 +44,7 @@ class ProjectAttributesApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/{projectId}/attributes',
                 'operation_id': 'adapters_projects_project_id_attributes_put',
@@ -102,7 +102,7 @@ class ProjectAttributesApi(object):
                 'response_type': ([CustomAttributeModel],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/{projectId}/attributes/search',
                 'operation_id': 'adapters_projects_project_id_attributes_search_post',

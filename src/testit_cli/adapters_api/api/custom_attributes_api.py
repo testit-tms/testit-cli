@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,13 +21,13 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_custom_attributes_global_id_put_request import AdaptersCustomAttributesGlobalIdPutRequest
-from adapters_api.model.adapters_custom_attributes_global_post_request import AdaptersCustomAttributesGlobalPostRequest
-from adapters_api.model.adapters_custom_attributes_search_post_request import AdaptersCustomAttributesSearchPostRequest
-from adapters_api.model.custom_attribute_api_result import CustomAttributeApiResult
-from adapters_api.model.custom_attribute_search_api_result import CustomAttributeSearchApiResult
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_custom_attributes_global_id_put_request import AdaptersCustomAttributesGlobalIdPutRequest
+from testit_cli.adapters_api.model.adapters_custom_attributes_global_post_request import AdaptersCustomAttributesGlobalPostRequest
+from testit_cli.adapters_api.model.adapters_custom_attributes_search_post_request import AdaptersCustomAttributesSearchPostRequest
+from testit_cli.adapters_api.model.custom_attribute_api_result import CustomAttributeApiResult
+from testit_cli.adapters_api.model.custom_attribute_search_api_result import CustomAttributeSearchApiResult
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class CustomAttributesApi(object):
@@ -46,7 +46,7 @@ class CustomAttributesApi(object):
                 'response_type': (CustomAttributeApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/customAttributes/global/{id}',
                 'operation_id': 'adapters_custom_attributes_global_id_put',
@@ -104,7 +104,7 @@ class CustomAttributesApi(object):
                 'response_type': (CustomAttributeApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/customAttributes/global',
                 'operation_id': 'adapters_custom_attributes_global_post',
@@ -155,7 +155,7 @@ class CustomAttributesApi(object):
                 'response_type': (CustomAttributeApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/customAttributes/{id}',
                 'operation_id': 'adapters_custom_attributes_id_get',
@@ -207,7 +207,7 @@ class CustomAttributesApi(object):
                 'response_type': ([CustomAttributeSearchApiResult],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/customAttributes/search',
                 'operation_id': 'adapters_custom_attributes_search_post',

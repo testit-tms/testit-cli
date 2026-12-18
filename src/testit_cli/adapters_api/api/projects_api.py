@@ -11,8 +11,8 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.api_client import ApiClient, Endpoint as _Endpoint
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.api_client import ApiClient, Endpoint as _Endpoint
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     check_allowed_values,
     check_validations,
     date,
@@ -21,12 +21,12 @@ from adapters_api.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from adapters_api.model.adapters_projects_post_request import AdaptersProjectsPostRequest
-from adapters_api.model.adapters_projects_search_post_request import AdaptersProjectsSearchPostRequest
-from adapters_api.model.detailed_project_api_result import DetailedProjectApiResult
-from adapters_api.model.problem_details import ProblemDetails
-from adapters_api.model.project_api_result import ProjectApiResult
-from adapters_api.model.validation_problem_details import ValidationProblemDetails
+from testit_cli.adapters_api.model.adapters_projects_post_request import AdaptersProjectsPostRequest
+from testit_cli.adapters_api.model.adapters_projects_search_post_request import AdaptersProjectsSearchPostRequest
+from testit_cli.adapters_api.model.detailed_project_api_result import DetailedProjectApiResult
+from testit_cli.adapters_api.model.problem_details import ProblemDetails
+from testit_cli.adapters_api.model.project_api_result import ProjectApiResult
+from testit_cli.adapters_api.model.validation_problem_details import ValidationProblemDetails
 
 
 class ProjectsApi(object):
@@ -45,7 +45,7 @@ class ProjectsApi(object):
                 'response_type': None,
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/{id}/attributes/global',
                 'operation_id': 'adapters_projects_id_attributes_global_post',
@@ -107,7 +107,7 @@ class ProjectsApi(object):
                 'response_type': (DetailedProjectApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/{id}',
                 'operation_id': 'adapters_projects_id_get',
@@ -159,7 +159,7 @@ class ProjectsApi(object):
                 'response_type': (ProjectApiResult,),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects',
                 'operation_id': 'adapters_projects_post',
@@ -210,7 +210,7 @@ class ProjectsApi(object):
                 'response_type': ([ProjectApiResult],),
                 'auth': [
                     'PrivateToken',
-                    'Identity.Application'
+                    'Cookies'
                 ],
                 'endpoint_path': '/adapters/projects/search',
                 'operation_id': 'adapters_projects_search_post',

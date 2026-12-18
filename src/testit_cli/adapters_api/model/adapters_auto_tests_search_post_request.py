@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,13 +26,13 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.auto_test_search_api_model import AutoTestSearchApiModel
-    from adapters_api.model.auto_test_search_api_model_filter import AutoTestSearchApiModelFilter
-    from adapters_api.model.auto_test_search_api_model_includes import AutoTestSearchApiModelIncludes
+    from testit_cli.adapters_api.model.auto_test_search_api_model import AutoTestSearchApiModel
+    from testit_cli.adapters_api.model.auto_test_search_api_model_filter import AutoTestSearchApiModelFilter
+    from testit_cli.adapters_api.model.auto_test_search_api_model_includes import AutoTestSearchApiModelIncludes
     globals()['AutoTestSearchApiModel'] = AutoTestSearchApiModel
     globals()['AutoTestSearchApiModelFilter'] = AutoTestSearchApiModelFilter
     globals()['AutoTestSearchApiModelIncludes'] = AutoTestSearchApiModelIncludes

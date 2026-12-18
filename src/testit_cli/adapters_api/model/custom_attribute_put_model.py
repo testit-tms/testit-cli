@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,12 +26,12 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_option_model import CustomAttributeOptionModel
-    from adapters_api.model.custom_attribute_types_enum import CustomAttributeTypesEnum
+    from testit_cli.adapters_api.model.custom_attribute_option_model import CustomAttributeOptionModel
+    from testit_cli.adapters_api.model.custom_attribute_types_enum import CustomAttributeTypesEnum
     globals()['CustomAttributeOptionModel'] = CustomAttributeOptionModel
     globals()['CustomAttributeTypesEnum'] = CustomAttributeTypesEnum
 
@@ -162,7 +162,7 @@ class CustomAttributePutModel(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            options ([CustomAttributeOptionModel], none_type): Collection of the attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionModel], none_type): Collection of the attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -264,7 +264,7 @@ class CustomAttributePutModel(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            options ([CustomAttributeOptionModel], none_type): Collection of the attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionModel], none_type): Collection of the attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

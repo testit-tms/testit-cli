@@ -11,7 +11,7 @@
 import re  # noqa: F401
 import sys  # noqa: F401
 
-from adapters_api.model_utils import (  # noqa: F401
+from testit_cli.adapters_api.model_utils import (  # noqa: F401
     ApiTypeError,
     ModelComposed,
     ModelNormal,
@@ -26,13 +26,13 @@ from adapters_api.model_utils import (  # noqa: F401
     validate_get_composed_info,
     OpenApiModel
 )
-from adapters_api.exceptions import ApiAttributeError
+from testit_cli.adapters_api.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from adapters_api.model.custom_attribute_option_post_api_model import CustomAttributeOptionPostApiModel
-    from adapters_api.model.custom_attribute_type import CustomAttributeType
-    from adapters_api.model.global_custom_attribute_post_api_model import GlobalCustomAttributePostApiModel
+    from testit_cli.adapters_api.model.custom_attribute_option_post_api_model import CustomAttributeOptionPostApiModel
+    from testit_cli.adapters_api.model.custom_attribute_type import CustomAttributeType
+    from testit_cli.adapters_api.model.global_custom_attribute_post_api_model import GlobalCustomAttributePostApiModel
     globals()['CustomAttributeOptionPostApiModel'] = CustomAttributeOptionPostApiModel
     globals()['CustomAttributeType'] = CustomAttributeType
     globals()['GlobalCustomAttributePostApiModel'] = GlobalCustomAttributePostApiModel
@@ -158,7 +158,7 @@ class AdaptersCustomAttributesGlobalPostRequest(ModelComposed):
                                 _visited_composed_classes = (Animal,)
             is_enabled (bool, none_type): Indicates whether the attribute is available. [optional]  # noqa: E501
             is_required (bool, none_type): Indicates whether the attribute value is mandatory to specify. [optional]  # noqa: E501
-            options ([CustomAttributeOptionPostApiModel], none_type): Collection of attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionPostApiModel], none_type): Collection of attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -266,7 +266,7 @@ class AdaptersCustomAttributesGlobalPostRequest(ModelComposed):
                                 _visited_composed_classes = (Animal,)
             is_enabled (bool, none_type): Indicates whether the attribute is available. [optional]  # noqa: E501
             is_required (bool, none_type): Indicates whether the attribute value is mandatory to specify. [optional]  # noqa: E501
-            options ([CustomAttributeOptionPostApiModel], none_type): Collection of attribute options   Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
+            options ([CustomAttributeOptionPostApiModel], none_type): Collection of attribute options      Available for attributes of type `options` and `multiple options` only. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -3,8 +3,8 @@ import typing
 
 from tqdm import tqdm
 
-from adapters_api.model.adapters_auto_tests_search_post_request import AdaptersAutoTestsSearchPostRequest
-from adapters_api.model.auto_test_api_result import AutoTestApiResult
+from testit_cli.adapters_api.model.adapters_auto_tests_search_post_request import AdaptersAutoTestsSearchPostRequest
+from testit_cli.adapters_api.model.auto_test_api_result import AutoTestApiResult
 from .apiclient import ApiClient
 from .converter import Converter
 from .models.config import Config

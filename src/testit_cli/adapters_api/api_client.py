@@ -20,10 +20,10 @@ from urllib.parse import quote
 from urllib3.fields import RequestField
 
 
-from adapters_api import rest
-from adapters_api.configuration import Configuration
-from adapters_api.exceptions import ApiTypeError, ApiValueError, ApiException
-from adapters_api.model_utils import (
+from testit_cli.adapters_api import rest
+from testit_cli.adapters_api.configuration import Configuration
+from testit_cli.adapters_api.exceptions import ApiTypeError, ApiValueError, ApiException
+from testit_cli.adapters_api.model_utils import (
     ModelNormal,
     ModelSimple,
     ModelComposed,
