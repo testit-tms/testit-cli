@@ -202,3 +202,8 @@ Behaviour (aligned with adapters API):
 
 - Layer set → send `layer: { name, source: Run }` on create/update.
 - Layer not set → do not send `layer`; on update always send `resetLayer: false`.
+
+## E2E
+
+GitHub Actions job `E2E` runs current CLI commands (`project create`, `results import`/`upload`, `testrun create`/`complete`/`upload_attachments`/`rerun`, `testrun create launch`, `autotests_filter`) against a dedicated CI project on the stand from secrets `TESTIT_URL` and `TESTIT_PRIVATE_TOKEN`, then checks autotests, results, tags/links, attachments, layer and filled launches.
+

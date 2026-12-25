@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="e2e-upload" tests="1">
+    <testcase classname="e2e.Cli" name="test_upload" time="0.1"/>
+  </testsuite>
+</testsuites>
