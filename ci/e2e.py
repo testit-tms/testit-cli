@@ -13,6 +13,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from testit_cli.http_retry import with_http_retries
+
 ROOT = Path(__file__).resolve().parent
 JUNIT = ROOT / "junit"
 ATTACHMENT = ROOT / "e2e-attachment.txt"
@@ -51,26 +53,29 @@ def ssl_context():
 
 
 def request(method: str, path: str, body=None):
-    data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(
-        f"{env('TMS_URL').rstrip('/')}{path}",
-        data=data,
-        method=method,
-        headers={
-            "Authorization": f"PrivateToken {token()}",
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60, context=ssl_context()) as resp:
-            raw = resp.read()
-            return json.loads(raw) if raw else None
-    except urllib.error.HTTPError as ex:
-        if ex.code == 404:
-            return None
-        detail = ex.read().decode(errors="replace")
-        raise SystemExit(f"{method} {path} -> {ex.code}: {detail}") from ex
+    def once():
+        data = None if body is None else json.dumps(body).encode()
+        req = urllib.request.Request(
+            f"{env('TMS_URL').rstrip('/')}{path}",
+            data=data,
+            method=method,
+            headers={
+                "Authorization": f"PrivateToken {token()}",
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60, context=ssl_context()) as resp:
+                raw = resp.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                return None
+            detail = ex.read().decode(errors="replace")
+            raise SystemExit(f"{method} {path} -> {ex.code}: {detail}") from ex
+
+    return with_http_retries(once, label=f"{method} {path}")
 
 
 def search_projects(name: str | None = None, deleted: bool = False) -> list[dict]:
@@ -305,7 +310,9 @@ def ensure_test_plan(project_id: str, configuration_id: str, work_item_id: str) 
     request("POST", f"/api/v2/testPlans/{plan['id']}/workItems/withSections", [work_item_id])
     suites = walk_suites(request("GET", f"/api/v2/testPlans/{plan['id']}/testSuites") or [])
     if not suites:
-        raise SystemExit("Test plan has no suites after adding work items")
+        suite = request("POST", "/api/v2/testSuites", {"name": "E2E CLI Suite", "testPlanId": plan["id"]})
+        request("POST", f"/api/v2/testSuites/{suite['id']}/workItems", [work_item_id])
+        suites = [suite]
     for suite in suites:
         request("POST", f"/api/v2/testSuites/{suite['id']}/configurations", [configuration_id])
     return plan["id"]
