@@ -205,5 +205,5 @@ Behaviour (aligned with adapters API):
 
 ## E2E
 
-GitHub Actions job `E2E` runs current CLI commands (`project create`, `results import`/`upload`, `testrun create`/`complete`/`upload_attachments`/`rerun`, `testrun create launch`, `autotests_filter`) against a dedicated CI project on the stand from secrets `TESTIT_URL` and `TESTIT_PRIVATE_TOKEN`, then checks autotests, results, tags/links, attachments, layer and filled launches. Transient network errors are retried with backoff.
+GitHub Actions job `E2E` runs current CLI commands (`project create`, `results import`/`upload`, `testrun create`/`complete`/`upload_attachments`/`rerun`, `testrun create launch`, `autotests_filter`) against a dedicated CI project on the stand from secrets `TESTIT_URL` and `TESTIT_PRIVATE_TOKEN`, then checks autotests, results, tags/links, attachments, layer and filled launches.
 

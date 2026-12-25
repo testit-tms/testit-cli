@@ -2,6 +2,7 @@
 
 * cloud adapters API client bump
 * vendor client as `testit_cli.adapters_api` (no top-level `adapters_api`) to avoid clash with adapters/commons
+* retry transient TMS network errors on adapters and v2 client calls (15 attempts, backoff)
 
 [2.12.0] 27.10.2026
 
