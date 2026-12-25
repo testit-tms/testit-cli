@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="e2e" tests="4">
+    <testcase classname="e2e.Cli" name="test_passed" time="0.1"/>
+    <testcase classname="e2e.Cli" name="test_failed" time="0.2">
+      <failure message="e2e failed">assertion failed</failure>
+    </testcase>
+    <testcase classname="e2e.Cli" name="test_skipped" time="0">
+      <skipped/>
+    </testcase>
+    <testcase classname="e2e.Cli" name="test_flaky" time="0.1">
+      <flakyFailure message="flaky once">flakyFailure trace</flakyFailure>
+    </testcase>
+  </testsuite>
+</testsuites>

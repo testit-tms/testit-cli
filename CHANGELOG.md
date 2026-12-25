@@ -1,3 +1,7 @@
+[2.13.1]
+
+* retry transient TMS network errors on adapters and v2 client calls (15 attempts, backoff)
+
 [2.13.0]
 
 * cloud adapters API client bump

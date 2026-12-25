@@ -39,8 +39,12 @@ from testit_cli.adapters_api.models import (
 )
 from .converter import Converter
 from .html_escape_utils import HtmlEscapeUtils
-from .http_retry import with_http_retries
+from .http_retry import RetryingApiClientMixin
 from .models.testrun import TestRun
+
+
+class RetryingApiClient(RetryingApiClientMixin, AdaptersHttpClient):
+    """Adapters OpenAPI client with TMS network retries."""
 
 
 class ApiClient:
@@ -51,7 +55,7 @@ class ApiClient:
 
         adapters_config = AdaptersConfiguration(host=url)
         adapters_config.verify_ssl = not disable_cert_validation
-        adapters_client = AdaptersHttpClient(
+        adapters_client = RetryingApiClient(
             configuration=adapters_config,
             header_name="Authorization",
             header_value=auth_header,
@@ -80,11 +84,8 @@ class ApiClient:
         model = HtmlEscapeUtils.escape_html_in_object(model)
         logging.debug(f"Creating test run with model: {model}")
 
-        test_run: TestRunApiResult = with_http_retries(
-            lambda: self.__test_run_api.adapters_test_runs_post(
-                adapters_test_runs_post_request=model
-            ),
-            label="Create test run",
+        test_run: TestRunApiResult = self.__test_run_api.adapters_test_runs_post(
+            adapters_test_runs_post_request=model
         )
 
         logging.info(f'Created new testrun (ID: {test_run.id})')
