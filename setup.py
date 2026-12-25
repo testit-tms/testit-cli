@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-VERSION = "2.13.0"
+VERSION = "2.13.1"
 
 setup(
     name='testit-cli',
